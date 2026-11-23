@@ -320,8 +320,11 @@ Los datos que faltan están entre corchetes en `index.html`, así que
 - **Hospedaje** — nada pendiente para publicar: están el Gamma Morelia
   Vista Bella y el Fiesta Inn Morelia Altozano.
 
-  El Gamma dio convenio el 14 de septiembre: código `G1XMNU@GVB`, tarifa
-  de boda del 29 al 31 de enero, reservaciones al 800 504 5000. Va en su
+  El Gamma dio convenio el 14 de septiembre, tarifa de boda del 29 al 31
+  de enero, reservaciones al 800 504 5000. El código vigente es
+  `G1XMBW@GVB`: lo mandó Montse el 23 de noviembre como «el de hotel
+  Villa Italia», que es el mismo edificio (Patzimba 171, Vista Bella), y
+  reemplaza al primero, `G1XMNU@GVB`. Va en su
   tarjeta, con botón de copiar (el mismo de la CLABE). El Fiesta Inn no
   dio código, así que su tarjeta sigue diciendo lo que sí funciona:
   mencionar la boda al reservar. Nunca publicar un código que no exista.
