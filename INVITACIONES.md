@@ -61,7 +61,7 @@ Dos invitaciones de mentiras para ver las dos versiones del itinerario.
 
 ## Las de verdad
 
-**112 invitaciones · 189 pases**
+**113 invitaciones · 191 pases**
 
 | # | Link | Se le saluda | Pases | Civil | Quiénes |
 |---|---|---|---|---|---|
@@ -177,11 +177,12 @@ Dos invitaciones de mentiras para ver las dos versiones del itinerario.
 | 110 | `/thom-diana` | Thom y Diana | 2 | No | Thom, Diana |
 | 111 | `/luisa-fer-george` | Luisa Fer y George | 2 | No | Luisa Fer, George |
 | 112 | `/daniela-ariel` | Daniela y Ariel | 2 | No | Daniela, Ariel |
+| 113 | `/zayra` | Zayra | 2 | No | Zayra, Invitado |
 
 ## Notas
 
 - «Invitado» / «Invitada» es un acompañante del que todavía no se sabe el nombre:
-  cuenta como pase y se puede llenar después. Quedan **18** así.
+  cuenta como pase y se puede llenar después. Quedan **19** así.
 - Correcciones aplicadas: Carmen, esposa de Manuel Tapia, es **Carmen Rodríguez**;
   Sebastián, el acompañante de Paloma, es **Sebastián Vargas Rumbo**; Diego, el
   acompañante de Laura, es **Diego Zepeda Ornelas**; Daniel, el marido de
