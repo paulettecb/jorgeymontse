@@ -150,7 +150,7 @@ export const INVITACIONES: Invitacion[] = [
   { id: "thom-diana", saludo: "Thom y Diana", pases: 2, invitados: ["Thom", "Diana"] },
   { id: "luisa-fer-george", saludo: "Luisa Fer y George", pases: 2, invitados: ["Luisa Fer", "George"] },
   { id: "daniela-ariel", saludo: "Daniela y Ariel", pases: 2, invitados: ["Daniela", "Ariel"] },
-  { id: "zayra", saludo: "Zayra", pases: 2, invitados: ["Zayra", "Invitado"] },
+  { id: "zayra", saludo: "Zayra y Amor", pases: 2, invitados: ["Zayra", "Amor"] },
 
   /* Dos invitaciones de mentiras, para que los novios prueben cómo se ve
      el itinerario con y sin ceremonia civil. Los nombres son obviamente
