@@ -61,7 +61,7 @@ Dos invitaciones de mentiras para ver las dos versiones del itinerario.
 
 ## Las de verdad
 
-**113 invitaciones · 191 pases**
+**116 invitaciones · 194 pases**
 
 | # | Link | Se le saluda | Pases | Civil | Quiénes |
 |---|---|---|---|---|---|
@@ -178,6 +178,9 @@ Dos invitaciones de mentiras para ver las dos versiones del itinerario.
 | 111 | `/luisa-fer-george` | Luisa Fer y George | 2 | No | Luisa Fer, George |
 | 112 | `/daniela-ariel` | Daniela y Ariel | 2 | No | Daniela, Ariel |
 | 113 | `/zayra` | Zayra y Amor | 2 | No | Zayra, Amor |
+| 114 | `/america` | América | 1 | No | América |
+| 115 | `/italia` | Italia | 1 | No | Italia |
+| 116 | `/mariana` | Mariana | 1 | No | Mariana |
 
 ## Notas
 
