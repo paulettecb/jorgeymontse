@@ -398,6 +398,110 @@ console.log('\n── 13. una invitación nueva desde el panel, con link y tarje
   await panel.close();
 }
 
+/* ---- 14. el modo «hoy es la boda» ---- */
+console.log('\n── 14. el 30 de enero el sitio cambia solo ──');
+{
+  /* Con el reloj del navegador puesto en un instante y un teléfono en otro
+     huso: lo que manda es la hora de Morelia, no la del aparato. */
+  const el = async (instante, ruta = '/index.html', huso = 'America/Mexico_City') => {
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, timezoneId: huso });
+    const q = await ctx.newPage();
+    q.on('pageerror', e => errores.push(e.message));
+    q.on('console', m => m.type() === 'error' && errores.push(m.text()));
+    if (instante) await q.clock.install({ time: new Date(instante) });
+    await q.goto(base + ruta, { waitUntil: 'networkidle' });
+    const r = await q.evaluate(() => {
+      const ve = id => document.getElementById(id).getBoundingClientRect().height > 0;
+      const t = id => document.getElementById(id).textContent.trim();
+      const caja = id => document.getElementById(id).getBoundingClientRect();
+      const m = caja('jm-hoy-maps');
+      return {
+        hoy: ve('hoy'), sobre: ve('top'),
+        otras: [...document.querySelectorAll('main > section')]
+          .filter(s => s.getBoundingClientRect().height > 0).map(s => s.id).join(','),
+        cuando: t('jm-hoy-cuando'), frase: t('jm-hoy-frase'), tema: document.getElementById('hoy').dataset.tema,
+        dibujo: Math.round(caja('jm-hoy-ill').height), mascara: getComputedStyle(document.getElementById('jm-hoy-ill')).maskImage,
+        fraseCabe: document.getElementById('jm-hoy-frase').scrollWidth <= document.querySelector('.jm-hoy-cartel').clientWidth, que: t('jm-hoy-que'),
+        lugar: t('jm-hoy-lugar'), luego: ve('jm-hoy-luego') ? t('jm-hoy-luego-txt') : '',
+        maps: document.getElementById('jm-hoy-maps').getAttribute('href') || '',
+        otraSede: ve('jm-hoy-luego-maps'),
+        botonAlto: Math.round(m.height), botonFin: Math.round(m.bottom),
+        bloqueado: document.documentElement.classList.contains('jm-locked'),
+        desborda: document.documentElement.scrollWidth > innerWidth
+      };
+    });
+    await ctx.close();
+    return r;
+  };
+
+  const [antes, primero, ultimo, fin, tokio, manana, misa, hueco, civil, sinCivil, noche, completo] =
+    await Promise.all([
+      el('2027-01-29T23:59:00-06:00'), el('2027-01-30T00:01:00-06:00'),
+      el('2027-01-31T01:58:00-06:00'), el('2027-01-31T02:01:00-06:00'),
+      el('2027-01-30T16:10:00-06:00', '/index.html', 'Asia/Tokyo'),
+      el(null, '/?hoy=14:30'), el(null, '/?hoy=16:10'), el(null, '/?hoy=17:45'),
+      el(null, '/jane-doe?hoy=18:30'), el(null, '/joe-doe?hoy=18:30'),
+      el(null, '/?hoy=01:00'),
+      el('2027-01-30T12:00:00-06:00', '/index.html?completo=1')
+    ]);
+
+  ok(!antes.hoy && antes.sobre, 'el 29 a las 23:59 sigue el sobre');
+  ok(primero.hoy && !primero.sobre, 'el 30 a las 00:01 ya cambió');
+  ok(ultimo.hoy && ultimo.que === 'Fiesta', 'a la 1:58 de la madrugada sigue la fiesta', ultimo.que);
+  ok(!fin.hoy && fin.sobre, 'a las 2:01 regresa el sitio de siempre');
+  ok(tokio.hoy && tokio.que === 'Ceremonia religiosa', 'con el teléfono en otro huso, igual', tokio.que);
+  ok(primero.otras === 'hoy,itinerario,detalles', 'sólo lo de ese día', primero.otras);
+  ok(!primero.bloqueado && !primero.desborda, 'se puede bajar y nada se sale de la pantalla');
+  ok(manana.cuando === 'a las 16:00, en 1 h 30 min', 'antes: cuánto falta', manana.cuando);
+  ok(/Templo/.test(manana.maps) && manana.lugar === 'Templo del Carmen', 'y Maps va al templo');
+  ok(manana.botonAlto >= 60 && manana.botonFin <= 844, 'el botón es grande y se ve sin bajar',
+     `${manana.botonAlto}px de alto, acaba en ${manana.botonFin}`);
+  const carteles = [manana, misa, hueco, civil, sinCivil, noche];
+  ok(carteles.every(c => c.dibujo >= 240 && /assets\/ill-/.test(c.mascara)), 'el dibujo es lo más grande del cartel',
+     carteles.map(c => c.dibujo).join(' ') + ' px');
+  ok(carteles.every(c => c.tema && c.frase && c.fraseCabe), 'cada momento con su frase y cabe en el papel',
+     carteles.map(c => c.frase).join(' | '));
+  ok(/^ahorita/.test(misa.cuando) && misa.otraSede && misa.luego === 'Sigue: Recepción, 19:00',
+     'en la misa: lo que sigue y cómo llegar al jardín', misa.luego);
+  ok(hueco.que === 'Recepción' && /Magueyes/.test(hueco.maps), 'acabando la misa, Maps va al jardín', hueco.cuando);
+  ok(civil.que === 'Ceremonia civil', 'la civil la ve quien va', civil.que);
+  ok(sinCivil.que === 'Recepción', 'y quien no va, no', sinCivil.que);
+  ok(noche.que === 'Fiesta' && !noche.luego, 'en la fiesta ya no sigue nada');
+  ok(!completo.hoy && completo.sobre, 'con ?completo=1 sale el sitio completo ese día');
+
+  /* La pestaña que se quedó abierta desde el 29, al volver a ella. */
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
+  const q = await ctx.newPage();
+  await q.clock.install({ time: new Date('2027-01-29T20:00:00-06:00') });
+  await q.goto(base + '/index.html', { waitUntil: 'networkidle' });
+  await q.clock.setSystemTime(new Date('2027-01-30T15:00:00-06:00'));
+  await Promise.all([q.waitForNavigation({ timeout: 8000 }).catch(() => {}),
+    q.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))]);
+  ok(await q.evaluate(() => document.documentElement.classList.contains('jm-hoy')),
+     'una pestaña abierta desde el día anterior se cambia al volver a ella');
+  await ctx.close();
+
+  /* Los renglones y el archivo del calendario dicen lo mismo: hora de
+     inicio, hora de fin y sede. */
+  const ics = readFileSync(join(RAIZ, 'assets/boda-civil.ics'), 'utf8').replace(/\r\n /g, '');
+  const morelia = z => { const h = (+z.slice(9, 11) + 18) % 24; return String(h).padStart(2, '0') + ':' + z.slice(11, 13); };
+  const cal = ics.split('BEGIN:VEVENT').slice(1).map(v => ({
+    que: v.match(/SUMMARY:(.*?) · /)[1],
+    ini: morelia(v.match(/DTSTART:(\S+)/)[1]), fin: morelia(v.match(/DTEND:(\S+)/)[1]),
+    sede: /LOCATION:Templo/.test(v) ? 'templo' : 'jardin' }));
+  const pag = await b.newPage();
+  await pag.goto(base + '/index.html');
+  const filas = await pag.evaluate(() => {
+    const f = [...document.querySelectorAll('.jm-itin-row')];
+    const hora = n => n.firstElementChild.textContent.trim();
+    return f.map((n, i) => ({ que: n.lastElementChild.textContent.trim(), ini: hora(n),
+      fin: n.dataset.fin || hora(f[i + 1]), sede: n.dataset.sede }));
+  });
+  await pag.close();
+  ok(JSON.stringify(cal) === JSON.stringify(filas), 'horarios y sedes iguales a los del calendario',
+     filas.map(f => `${f.ini}–${f.fin}`).join(' '));
+}
+
 await b.close();
 console.log('\n' + (errores.length ? '❌ errores de consola: ' + [...new Set(errores)].join(' | ')
                                    : '✅ consola limpia'));

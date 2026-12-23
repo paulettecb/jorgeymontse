@@ -50,6 +50,31 @@ la iglesia atrás), debajo de un velo crema. Nada del contenido se mueve: el
 monograma, los nombres y la fecha quedan igual. Ver
 [`assets/README.md`](assets/README.md).
 
+## El modo «hoy es la boda»
+
+El 30 de enero de 2027, de las 00:00 a las 2:00 del día siguiente en hora de
+Morelia, el sitio cambia solo: qué está pasando ahorita, qué sigue, un botón
+grande de Maps a la sede que toca, el itinerario y las dos sedes. Abajo queda
+un link a «ver el sitio completo» (`?completo=1`).
+
+Vive en `assets/js/hoy.js` y **no tiene horarios ni direcciones propios**: los
+lee del itinerario y de «los detalles» de `index.html`. Lo único que se agregó
+ahí es `data-sede` en cada renglón y `data-fin` en los dos que acaban antes de
+que empiece otra cosa.
+
+Cada momento es un cartel con el estilo de las fajillas de las pashminas. El
+dibujo, el estampado y la frase van en el renglón del itinerario
+(`data-dibujo`, `data-tema`, `data-frase`); los de antes de la misa y el camino
+al jardín, arriba de `hoy.js`. Los estampados están en `site.css`. La letra es
+`blastine-letras.woff2`: la Blastine de siempre trae sólo números.
+
+La ceremonia civil sale sólo en las invitaciones que la
+tienen, igual que en el itinerario.
+
+Para verlo antes: `/?hoy=17:45`, o con una invitación, `/jane-doe?hoy=17:45`
+(va a la civil) y `/joe-doe?hoy=17:45` (no va). Sale una barra arriba para
+brincar de una hora a otra.
+
 ## De dónde viene
 
 Es la implementación de `templates/wedding-site/WeddingSite.dc.html` del
@@ -79,6 +104,7 @@ moverlos a clases habría hecho el diff contra el original ilegible.
 index.html                 markup + estilos inline (igual que el diseño)
 site.webmanifest           nombre e iconos para "agregar a inicio"
 assets/css/site.css        @font-face, @keyframes, :hover, responsive
+assets/js/hoy.js           el modo «hoy es la boda», sólo el 30 de enero
 assets/js/site.js          toda la lógica: sobre, scroll, cuenta, galería, música
 assets/fonts/              las tipografías de marca
 assets/icons/              favicons + icono de app
