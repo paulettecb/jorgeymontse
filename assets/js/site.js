@@ -201,6 +201,8 @@
     civil.style.display = mostrar ? 'grid' : 'none';
     /* El archivo del calendario va con lo que acaba de decidirse aquí. */
     setupCalendario();
+    /* Y el modo «hoy es la boda» también: cambia qué es lo que sigue. */
+    if (window.JMHoy) window.JMHoy.pinta();
   }
 
   /* ---------- tinta de la nav sobre bandas oscuras ---------- */
@@ -1339,6 +1341,16 @@
 
   /* ---------- arranque ---------- */
   function mount() {
+    /* El 30 de enero no hay sobre ni secciones, sólo el día (hoy.js). Lo
+       único que se necesita de aquí es saber de quién es la invitación, por
+       la ceremonia civil. Si algo fallara, `arranca` contesta que no y la
+       página sale como cualquier otro día. */
+    if (window.JMHoy && window.JMHoy.arranca()) {
+      applyItinerario();
+      personalizar();
+      return;
+    }
+
     renderDrift();
     state.L = measure();
     applyStatic();
