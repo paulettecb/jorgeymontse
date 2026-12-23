@@ -236,6 +236,14 @@ console.log('\n── 10. el álbum compartido y su QR ──');
     .match(/^ALBUM = '([^']+)'/m)[1];
   ok(r.hay && r.alto > 400, 'la sección existe y ocupa su lugar', r.alto + 'px');
   ok(r.link === ALBUM, 'el link es el mismo que lleva el QR de las mesas', r.link);
+  // Las tarjetas nuevas llevan a /fotos. Tiene que salir al mismo álbum, y
+  // no caer en la regla de los links bonitos, que abriría la invitación.
+  const fotos = await fetch(base + '/fotos', { redirect: 'manual' });
+  ok(fotos.status === 302 && fotos.headers.get('location') === ALBUM,
+    '/fotos manda al mismo álbum', fotos.status + ' ' + fotos.headers.get('location'));
+  const toml = readFileSync(join(RAIZ, 'netlify.toml'), 'utf8');
+  ok(toml.indexOf('from = "/fotos"') < toml.indexOf('from = "/:invitacion"'),
+    'y su regla va antes que la de los links bonitos');
   ok(r.blank, 'se abre en otra pestaña');
   ok(r.fondo === 'rgb(47, 58, 40)', 'en verde, para que no se pierda', r.fondo);
   ok(r.oscura, 'marcada como oscura, para que la nav se invierta');
