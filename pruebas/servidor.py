@@ -293,6 +293,10 @@ class H(SimpleHTTPRequestHandler):
         # imita las reescrituras de netlify.toml
         elif u.path=='/panel': self.path='/panel.html'
         elif u.path=='/libro': self.path='/libro.html'
+        elif u.path=='/fotos':           # el QR de las mesas: sale al álbum
+            toml = open(os.path.join(self.directory, 'netlify.toml'), encoding='utf-8').read()
+            a = re.search(r'from = "/fotos"\s+to = "([^"]+)"', toml).group(1)
+            self.send_response(302); self.send_header('location', a); self.end_headers(); return
         elif re.fullmatch(r'/(netlify|assets/savethedatepics)/.*', u.path):
             self.send_error(404); return
         elif re.fullmatch(r'/[^/.]+', u.path) and not os.path.exists(self.translate_path(u.path)):

@@ -65,6 +65,15 @@
   to = "/libro.html"
   status = 200
 
+# El QR de las mesas lleva a /fotos y no directo al álbum: así, si el álbum
+# cambia, se cambia aquí y las tarjetas ya impresas siguen sirviendo. Por
+# eso es 302 y no 301, que los teléfonos guardan para siempre. Tiene que ir
+# antes de los links bonitos, o se abriría como si fuera una invitación.
+[[redirects]]
+  from = "/fotos"
+  to = "https://photos.icloud.com/shared/album/0fbDkkiy-8En-kvPuJlgLDOCw"
+  status = 302
+
 # Links bonitos: /paloma-cambron en vez de /?i=paloma-cambron.
 #
 # Va al final a propósito: Netlify aplica las reglas en orden y sirve los

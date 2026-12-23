@@ -275,6 +275,11 @@ demás generadores del proyecto. Se verificó módulo por módulo contra la
 librería `qrcode` de PyPI y escaneando con OpenCV la hoja a 300 puntos por
 pulgada; lo que queda en el repo es la huella, en `pruebas/qr.py`.
 
+Las tarjetas nuevas llevan a `jorgeymontse.com/fotos`, que `netlify.toml`
+manda al mismo álbum. Si el álbum cambia, se cambia ahí también y no hay
+que reimprimir; el punto 10 del repaso avisa si se separan. Las de
+`impresos/` son las anteriores y llevan el QR directo a iCloud.
+
 Un detalle que hay que saber: los álbumes compartidos de iCloud **se ven**
 desde cualquier teléfono con el link, pero para **subir** fotos hace falta
 un aparato de Apple. Por eso el sitio lo dice en vez de prometer que
