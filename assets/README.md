@@ -25,6 +25,7 @@ quedan fuera del lightbox y del conteo.
 | `Blastine Personal Use Only.ttf` | Script: ampersand, horas, cuenta regresiva | ✅ |
 | `noiretblanc.otf` | **Cara de lectura y de detalle**: párrafos, sedes, horarios y todas las versalitas (eyebrows, botones, nav) | ✅ |
 | `MovesCabse-Regular.ttf` | Alternativa de caps; hoy sin uso | ✅ |
+| `blastine-letras.woff2` | Las frases de los carteles, sólo el día de la boda (con acentos, ñ y signos) | ✅ |
 | `Farmhouse.otf` | Ya no se usa (los novios pidieron quitarla); queda por si acaso | ✅ |
 
 Son tres las que el sitio carga: **Lumiare** (titulares), **NoirEtBlanc** (todo

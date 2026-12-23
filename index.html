@@ -211,20 +211,22 @@
 <main style="position:relative;z-index:30;background:#FFFFFF;color:#631B29">
 
 <!-- ============================ HOY ============================ -->
-<!-- Sólo sale el 30 de enero (assets/js/hoy.js). Aquí no hay ni un horario ni
-     una dirección escritos: todo se lee del itinerario y de «los detalles»,
-     que siguen siendo el único lugar donde se cambian. -->
+<!-- Sólo sale el 30 de enero (assets/js/hoy.js). Un cartel por momento, con
+     los dibujos y los estampados de las fajillas de las pashminas. Aquí no
+     hay ni un horario ni una dirección escritos: todo se lee del itinerario y
+     de «los detalles», que siguen siendo el único lugar donde se cambian. -->
 <section id="hoy" class="jm-hoy-sec" data-dark="1" hidden>
-<h1 class="jm-hoy-tit">Hoy nos casamos</h1>
+<div class="jm-hoy-cartel">
 <div class="jm-hoy-ill" id="jm-hoy-ill" aria-hidden="true"></div>
+<h1 class="jm-hoy-frase" id="jm-hoy-frase">hoy nos casamos</h1>
 <div class="jm-hoy-cuando" id="jm-hoy-cuando"></div>
-<div class="jm-hoy-hora" id="jm-hoy-hora"></div>
 <h2 class="jm-hoy-que" id="jm-hoy-que"></h2>
 <div class="jm-hoy-lugar" id="jm-hoy-lugar"></div>
 <a class="jm-hoy-maps" id="jm-hoy-maps" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>cómo llegar</span></a>
 <div class="jm-hoy-luego" id="jm-hoy-luego" hidden>
 <div id="jm-hoy-luego-txt"></div>
 <a id="jm-hoy-luego-maps" target="_blank" rel="noopener" hidden></a>
+</div>
 </div>
 </section>
 
@@ -330,10 +332,12 @@
 <!-- `data-sede` y `data-fin` los usa el modo «hoy es la boda» para saber dónde
      es cada cosa y hasta cuándo dura. `data-fin` sólo va donde lo que sigue no
      empieza en cuanto acaba esto; los dos salen de design/calendario.py y el
-     repaso comprueba que no se separen del archivo del calendario. -->
+     repaso comprueba que no se separen del archivo del calendario.
+     `data-tema`, `data-dibujo` y `data-frase` son el cartel de ese momento:
+     el estampado (site.css, «los estampados»), el dibujo y lo que dice. -->
 <div style="display:flex;flex-direction:column;max-width:820px">
 
-<div class="jm-itin-row" data-sede="templo" data-fin="17:30" data-reveal="1" style="display:grid;grid-template-columns:minmax(84px,132px) clamp(78px,9.5vw,136px) 1fr;gap:clamp(16px,3vw,40px);align-items:center;padding:18px 0;border-top:1px solid rgba(233,229,219,.3)"><div style="font-family:'Blastine',cursive;font-size:clamp(1.5rem,2.7vw,2.25rem);color:#F6F4EE;line-height:1.35">16:00</div><div class="jm-itin-ill" style="display:flex;align-items:center;justify-content:center;height:clamp(78px,9.5vw,132px)">
+<div class="jm-itin-row" data-sede="templo" data-tema="corazones" data-dibujo="ill-frente-raava" data-frase="ya empezamos" data-fin="17:30" data-reveal="1" style="display:grid;grid-template-columns:minmax(84px,132px) clamp(78px,9.5vw,136px) 1fr;gap:clamp(16px,3vw,40px);align-items:center;padding:18px 0;border-top:1px solid rgba(233,229,219,.3)"><div style="font-family:'Blastine',cursive;font-size:clamp(1.5rem,2.7vw,2.25rem);color:#F6F4EE;line-height:1.35">16:00</div><div class="jm-itin-ill" style="display:flex;align-items:center;justify-content:center;height:clamp(78px,9.5vw,132px)">
 <!-- iglesia -->
 <svg viewBox="0 0 100 100" aria-hidden="true" style="height:88%;width:auto;max-width:100%;display:block"><g fill="none" stroke="#E9E5DB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M30,91 L30,58"/><path d="M70,91 L70,58"/><path d="M23,91 Q50,89 77,91"/><path d="M26,58 L50,35 L74,58"/><path d="M43,34 L43,24 Q43,22 45,22 L55,22 Q57,22 57,24 L57,34"/><path d="M41,22 L50,13 L59,22"/><path d="M50,11 L50,3 M46,7 L54,7"/><circle cx="50" cy="27.5" r="2.2"/><path d="M42,91 L42,73 Q50,63 58,73 L58,91"/><circle cx="50" cy="48" r="4.6"/><circle cx="50" cy="48" r="1.1"/><path d="M34,68 L34,77 M66,68 L66,77"/></g></svg>
 </div><div style="font-family:'NoirEtBlanc',serif;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(1.125rem,1.8vw,1.5625rem)">Ceremonia religiosa</div></div>
@@ -341,11 +345,11 @@
 <!-- La ceremonia civil sólo la ven los invitados que van a ella: arranca
      oculta y la enciende el id de la invitación (ver applyItinerario). A
      las 18:20, entre la iglesia y la llegada al jardín. -->
-<div class="jm-itin-row" data-sede="jardin" id="jm-itin-civil" data-reveal="1" style="display:none;grid-template-columns:minmax(84px,132px) clamp(78px,9.5vw,136px) 1fr;gap:clamp(16px,3vw,40px);align-items:center;padding:18px 0;border-top:1px solid rgba(233,229,219,.3)"><div style="font-family:'Blastine',cursive;font-size:clamp(1.5rem,2.7vw,2.25rem);color:#F6F4EE;line-height:1.35">18:20</div><div class="jm-itin-ill" style="display:flex;align-items:center;justify-content:center;height:clamp(78px,9.5vw,132px)">
+<div class="jm-itin-row" data-sede="jardin" data-tema="cuadros" data-dibujo="ill-cargada-raava" data-frase="ahora por lo civil" id="jm-itin-civil" data-reveal="1" style="display:none;grid-template-columns:minmax(84px,132px) clamp(78px,9.5vw,136px) 1fr;gap:clamp(16px,3vw,40px);align-items:center;padding:18px 0;border-top:1px solid rgba(233,229,219,.3)"><div style="font-family:'Blastine',cursive;font-size:clamp(1.5rem,2.7vw,2.25rem);color:#F6F4EE;line-height:1.35">18:20</div><div class="jm-itin-ill" style="display:flex;align-items:center;justify-content:center;height:clamp(78px,9.5vw,132px)">
 <img loading="lazy" decoding="async" src="assets/ill-arco-raava-dk.png" alt="" style="max-width:100%;max-height:118%;width:auto;height:auto;display:block">
 </div><div style="font-family:'NoirEtBlanc',serif;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(1.125rem,1.8vw,1.5625rem)">Ceremonia civil</div></div>
 
-<div class="jm-itin-row" data-sede="jardin" data-reveal="1" style="display:grid;grid-template-columns:minmax(84px,132px) clamp(78px,9.5vw,136px) 1fr;gap:clamp(16px,3vw,40px);align-items:center;padding:18px 0;border-top:1px solid rgba(233,229,219,.3)"><div style="font-family:'Blastine',cursive;font-size:clamp(1.5rem,2.7vw,2.25rem);color:#F6F4EE;line-height:1.35">19:00</div><div class="jm-itin-ill" style="display:flex;align-items:center;justify-content:center;height:clamp(78px,9.5vw,132px)">
+<div class="jm-itin-row" data-sede="jardin" data-tema="huellas" data-dibujo="ill-dog-martini-dk" data-frase="salud" data-reveal="1" style="display:grid;grid-template-columns:minmax(84px,132px) clamp(78px,9.5vw,136px) 1fr;gap:clamp(16px,3vw,40px);align-items:center;padding:18px 0;border-top:1px solid rgba(233,229,219,.3)"><div style="font-family:'Blastine',cursive;font-size:clamp(1.5rem,2.7vw,2.25rem);color:#F6F4EE;line-height:1.35">19:00</div><div class="jm-itin-ill" style="display:flex;align-items:center;justify-content:center;height:clamp(78px,9.5vw,132px)">
 <!-- Raava recostada en la copa de martini: el dibujo original de los
      novios, repintado en el crema #EEEBE6 de las demás ilustraciones.
      El vector que mandaron era un PNG envuelto en <svg> (1.5 MB), así
@@ -354,13 +358,13 @@
 <img loading="lazy" decoding="async" src="assets/ill-dog-martini-dk.png" alt="" style="max-width:115%;max-height:115%;width:auto;height:auto;display:block">
 </div><div style="font-family:'NoirEtBlanc',serif;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(1.125rem,1.8vw,1.5625rem)">Recepción</div></div>
 
-<div class="jm-itin-row" data-sede="jardin" data-reveal="1" style="display:grid;grid-template-columns:minmax(84px,132px) clamp(78px,9.5vw,136px) 1fr;gap:clamp(16px,3vw,40px);align-items:center;padding:18px 0;border-top:1px solid rgba(233,229,219,.3)"><div style="font-family:'Blastine',cursive;font-size:clamp(1.5rem,2.7vw,2.25rem);color:#F6F4EE;line-height:1.35">19:30</div><div class="jm-itin-ill" style="display:flex;align-items:center;justify-content:center;height:clamp(78px,9.5vw,132px)">
+<div class="jm-itin-row" data-sede="jardin" data-tema="rayas-azules" data-dibujo="ill-retrato-raava" data-frase="digan whisky" data-reveal="1" style="display:grid;grid-template-columns:minmax(84px,132px) clamp(78px,9.5vw,136px) 1fr;gap:clamp(16px,3vw,40px);align-items:center;padding:18px 0;border-top:1px solid rgba(233,229,219,.3)"><div style="font-family:'Blastine',cursive;font-size:clamp(1.5rem,2.7vw,2.25rem);color:#F6F4EE;line-height:1.35">19:30</div><div class="jm-itin-ill" style="display:flex;align-items:center;justify-content:center;height:clamp(78px,9.5vw,132px)">
 <!-- cámara -->
 <svg viewBox="0 0 100 100" aria-hidden="true" style="height:82%;width:auto;max-width:100%;display:block"><g fill="none" stroke="#E9E5DB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M25,42 Q22,42 22,45 L22,74 Q22,78 26,78 L74,78 Q78,78 78,74 L78,45 Q78,42 75,42 Z"/><path d="M36,42 L38,34 L57,34 L59,42"/><path d="M64,42 L64,37 L71,37 L71,42"/><circle cx="47" cy="60" r="12"/><circle cx="47" cy="60" r="6"/><path d="M41,53 Q44,50 48,51"/><path d="M66,50 L72,50 M66,55 L72,55"/><path d="M82,22 C79.6,18.8 74.8,20.4 74.8,24.4 C74.8,27.6 78,30 82,33.2 C86,30 89.2,27.6 89.2,24.4 C89.2,20.4 84.4,18.8 82,22"/></g></svg>
 </div><div style="font-family:'NoirEtBlanc',serif;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(1.125rem,1.8vw,1.5625rem)">Fotos con los novios</div></div>
 
 
-<div class="jm-itin-row" data-sede="jardin" data-reveal="1" style="display:grid;grid-template-columns:minmax(84px,132px) clamp(78px,9.5vw,136px) 1fr;gap:clamp(16px,3vw,40px);align-items:center;padding:18px 0;border-top:1px solid rgba(233,229,219,.3)"><div style="font-family:'Blastine',cursive;font-size:clamp(1.5rem,2.7vw,2.25rem);color:#F6F4EE;line-height:1.35">20:00</div><div class="jm-itin-ill" style="display:flex;align-items:center;justify-content:center;height:clamp(78px,9.5vw,132px)">
+<div class="jm-itin-row" data-sede="jardin" data-tema="rayas-vino" data-dibujo="ill-baile" data-frase="ahí vienen" data-reveal="1" style="display:grid;grid-template-columns:minmax(84px,132px) clamp(78px,9.5vw,136px) 1fr;gap:clamp(16px,3vw,40px);align-items:center;padding:18px 0;border-top:1px solid rgba(233,229,219,.3)"><div style="font-family:'Blastine',cursive;font-size:clamp(1.5rem,2.7vw,2.25rem);color:#F6F4EE;line-height:1.35">20:00</div><div class="jm-itin-ill" style="display:flex;align-items:center;justify-content:center;height:clamp(78px,9.5vw,132px)">
 <!-- La entrada de los novios: el dibujo que hicieron ellos, no un icono.
      Venía en trazo vino sobre papel crema, así que se le quitó el fondo
      por luminancia y se repintó al crema #EEEBE6 de las demás. El trazo
@@ -370,12 +374,12 @@
 <img loading="lazy" decoding="async" src="assets/ill-baile-dk.png" alt="" style="max-width:100%;max-height:132%;width:auto;height:auto;display:block">
 </div><div style="font-family:'NoirEtBlanc',serif;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(1.125rem,1.8vw,1.5625rem)">Entrada de los novios</div></div>
 
-<div class="jm-itin-row" data-sede="jardin" data-reveal="1" style="display:grid;grid-template-columns:minmax(84px,132px) clamp(78px,9.5vw,136px) 1fr;gap:clamp(16px,3vw,40px);align-items:center;padding:18px 0;border-top:1px solid rgba(233,229,219,.3)"><div style="font-family:'Blastine',cursive;font-size:clamp(1.5rem,2.7vw,2.25rem);color:#F6F4EE;line-height:1.35">20:30</div><div class="jm-itin-ill" style="display:flex;align-items:center;justify-content:center;height:clamp(78px,9.5vw,132px)">
+<div class="jm-itin-row" data-sede="jardin" data-tema="cuadros" data-dibujo="ill-brindis-raava" data-frase="buen provecho" data-reveal="1" style="display:grid;grid-template-columns:minmax(84px,132px) clamp(78px,9.5vw,136px) 1fr;gap:clamp(16px,3vw,40px);align-items:center;padding:18px 0;border-top:1px solid rgba(233,229,219,.3)"><div style="font-family:'Blastine',cursive;font-size:clamp(1.5rem,2.7vw,2.25rem);color:#F6F4EE;line-height:1.35">20:30</div><div class="jm-itin-ill" style="display:flex;align-items:center;justify-content:center;height:clamp(78px,9.5vw,132px)">
 <!-- pastel de boda -->
 <svg viewBox="0 0 100 100" aria-hidden="true" style="height:86%;width:auto;max-width:100%;display:block"><g fill="none" stroke="#E9E5DB" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20,92 Q50,96 80,92"/><path d="M28,92 L28,77 M72,92 L72,77"/><path d="M28,77 Q31,73 35,77 Q39,73 43,77 Q47,73 50,77 Q54,73 58,77 Q62,73 65,77 Q69,73 72,77"/><path d="M34,77 L34,62 M66,77 L66,62"/><path d="M34,62 Q38,58 42,62 Q46,58 50,62 Q54,58 58,62 Q62,58 66,62"/><path d="M41,62 L41,48 M59,62 L59,48"/><path d="M41,48 Q45,44 50,48 Q55,44 59,48"/><circle cx="50" cy="85" r="1.2"/><circle cx="42" cy="70" r="1.2"/><circle cx="58" cy="70" r="1.2"/><path d="M46,48 L46,41 M54,48 L54,37"/><path d="M46,38.5 C44.6,36.6 41.8,37.5 41.8,39.9 C41.8,41.8 43.7,43.2 46,45.1 C48.3,43.2 50.2,41.8 50.2,39.9 C50.2,37.5 47.4,36.6 46,38.5"/><path d="M54,34.5 C52.6,32.6 49.8,33.5 49.8,35.9 C49.8,37.8 51.7,39.2 54,41.1 C56.3,39.2 58.2,37.8 58.2,35.9 C58.2,33.5 55.4,32.6 54,34.5"/></g></svg>
 </div><div style="font-family:'NoirEtBlanc',serif;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(1.125rem,1.8vw,1.5625rem)">Cena</div></div>
 
-<div class="jm-itin-row" data-sede="jardin" data-fin="02:00" data-reveal="1" style="display:grid;grid-template-columns:minmax(84px,132px) clamp(78px,9.5vw,136px) 1fr;gap:clamp(16px,3vw,40px);align-items:center;padding:18px 0;border-top:1px solid rgba(233,229,219,.3);border-bottom:1px solid rgba(233,229,219,.3)"><div style="font-family:'Blastine',cursive;font-size:clamp(1.5rem,2.7vw,2.25rem);color:#F6F4EE;line-height:1.35">21:30</div><div class="jm-itin-ill" style="display:flex;align-items:center;justify-content:center;height:clamp(78px,9.5vw,132px)"><img loading="lazy" decoding="async" src="assets/ill-dog-sunglasses-dk.png" alt="" style="max-width:100%;max-height:100%;width:auto;height:auto;display:block"></div><div style="font-family:'NoirEtBlanc',serif;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(1.125rem,1.8vw,1.5625rem)">Fiesta</div></div>
+<div class="jm-itin-row" data-sede="jardin" data-tema="estrellas" data-dibujo="ill-dog-sunglasses-dk" data-frase="y que siga el baile" data-fin="02:00" data-reveal="1" style="display:grid;grid-template-columns:minmax(84px,132px) clamp(78px,9.5vw,136px) 1fr;gap:clamp(16px,3vw,40px);align-items:center;padding:18px 0;border-top:1px solid rgba(233,229,219,.3);border-bottom:1px solid rgba(233,229,219,.3)"><div style="font-family:'Blastine',cursive;font-size:clamp(1.5rem,2.7vw,2.25rem);color:#F6F4EE;line-height:1.35">21:30</div><div class="jm-itin-ill" style="display:flex;align-items:center;justify-content:center;height:clamp(78px,9.5vw,132px)"><img loading="lazy" decoding="async" src="assets/ill-dog-sunglasses-dk.png" alt="" style="max-width:100%;max-height:100%;width:auto;height:auto;display:block"></div><div style="font-family:'NoirEtBlanc',serif;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(1.125rem,1.8vw,1.5625rem)">Fiesta</div></div>
 
 </div>
 

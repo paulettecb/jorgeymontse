@@ -60,7 +60,15 @@ un link a «ver el sitio completo» (`?completo=1`).
 Vive en `assets/js/hoy.js` y **no tiene horarios ni direcciones propios**: los
 lee del itinerario y de «los detalles» de `index.html`. Lo único que se agregó
 ahí es `data-sede` en cada renglón y `data-fin` en los dos que acaban antes de
-que empiece otra cosa. La ceremonia civil sale sólo en las invitaciones que la
+que empiece otra cosa.
+
+Cada momento es un cartel con el estilo de las fajillas de las pashminas. El
+dibujo, el estampado y la frase van en el renglón del itinerario
+(`data-dibujo`, `data-tema`, `data-frase`); los de antes de la misa y el camino
+al jardín, arriba de `hoy.js`. Los estampados están en `site.css`. La letra es
+`blastine-letras.woff2`: la Blastine de siempre trae sólo números.
+
+La ceremonia civil sale sólo en las invitaciones que la
 tienen, igual que en el itinerario.
 
 Para verlo antes: `/?hoy=17:45`, o con una invitación, `/jane-doe?hoy=17:45`

@@ -53,6 +53,11 @@
   function ahora() { return (Date.now() + desfase - MEDIANOCHE) / MIN; }
   function esHoy() { var t = ahora(); return t >= 0 && t < DURA; }
 
+  /* Los carteles de los ratos en que no está pasando nada. Los demás van en su
+     renglón del itinerario. */
+  var ANTES  = { tema: 'ramitas', dibujo: 'ill-raava-cartel-grande-dk', frase: 'hoy nos casamos' };
+  var CAMINO = { tema: 'ramitas', dibujo: 'ill-bici-raava-dk', frase: 'vámonos al jardín' };
+
   var completo = params.has('completo') && !previa;
   var activo = esHoy() && !completo;
   if (activo) html.classList.add('jm-hoy');
@@ -109,7 +114,23 @@
     if (n.textContent !== texto) n.textContent = texto;
   }
 
-  var dibujado = null;
+  /* El dibujo va como máscara y no como <img> para pintarlo del color de la
+     tinta de cada cartel. Si no carga, no se ve nada, que es lo que se quiere. */
+  var puesto = '';
+  function ponCartel(c) {
+    if (puesto === c.frase) return;
+    puesto = c.frase;
+    pon('jm-hoy-frase', c.frase);
+    var frase = $('jm-hoy-frase');
+    frase.style.setProperty('--letras', c.frase.length);
+    frase.classList.toggle('is-larga', c.frase.length > 15);
+    $('hoy').setAttribute('data-tema', c.tema);
+    var viejo = $('jm-hoy-ill'), ill = viejo.cloneNode(false);
+    var url = 'url("assets/' + c.dibujo + '.png")';
+    ill.style.webkitMaskImage = url;
+    ill.style.maskImage = url;
+    viejo.parentNode.replaceChild(ill, viejo);   /* nodo nuevo: vuelve a entrar brincando */
+  }
 
   function pinta() {
     if (!activo) return;
@@ -124,24 +145,15 @@
     });
     var e = actual || sigue;
 
-    pon('jm-hoy-cuando', actual ? 'ahorita, desde las' : 'en ' + faltan(e.ini - t));
-    pon('jm-hoy-hora', e.hora);
+    pon('jm-hoy-cuando', actual ? 'ahorita, desde las ' + e.hora
+                               : 'a las ' + e.hora + ', en ' + faltan(e.ini - t));
     pon('jm-hoy-que', e.que);
     pon('jm-hoy-lugar', e.sede.nombre);
     var maps = $('jm-hoy-maps');
     maps.setAttribute('href', e.sede.maps);
     maps.setAttribute('aria-label', 'Cómo llegar: ' + e.sede.nombre + ', en Google Maps');
 
-    /* El mismo dibujo que trae ese renglón. */
-    if (dibujado !== e.fila) {
-      dibujado = e.fila;
-      var ill = $('jm-hoy-ill');
-      ill.innerHTML = e.fila.querySelector('.jm-itin-ill').innerHTML;
-      Array.prototype.forEach.call(ill.children, function (n) {
-        n.removeAttribute('style');
-        n.removeAttribute('loading');
-      });
-    }
+    ponCartel(actual ? e.fila.dataset : e === evs[0] ? ANTES : CAMINO);
 
     /* Lo que sigue. Si es en otro lado, también cómo llegar allá: de la
        iglesia la gente se va al jardín sin esperar a que cambie la página. */
@@ -177,7 +189,7 @@
     var barra = document.createElement('nav');
     barra.className = 'jm-hoy-previa';
     barra.setAttribute('aria-label', 'Vista previa: elegir la hora');
-    var horas = ['10:00', '16:10', '18:00', '18:30', '19:10', '20:40', '22:00'];
+    var horas = ['10:00', '16:10', '18:00', '18:30', '19:10', '19:40', '20:10', '20:40', '22:00'];
     barra.innerHTML = '<span>vista previa</span>' + horas.map(function (h) {
       return '<a href="' + liga('hoy', h) + '"' +
         (h === params.get('hoy') ? ' aria-current="page"' : '') + '>' + h + '</a>';
@@ -200,6 +212,8 @@
       /* Ese día las horas van antes que las direcciones. */
       var det = $('detalles');
       det.parentNode.insertBefore($('itinerario'), det);
+      /* La fecha sobra ese día. */
+      det.querySelector('.jm-det-tit').textContent = 'dónde es';
       if (previa) ponBarra();
       setInterval(pinta, 5000);
       document.addEventListener('visibilitychange', pinta);

@@ -419,7 +419,9 @@ console.log('\n── 14. el 30 de enero el sitio cambia solo ──');
         hoy: ve('hoy'), sobre: ve('top'),
         otras: [...document.querySelectorAll('main > section')]
           .filter(s => s.getBoundingClientRect().height > 0).map(s => s.id).join(','),
-        cuando: t('jm-hoy-cuando'), hora: t('jm-hoy-hora'), que: t('jm-hoy-que'),
+        cuando: t('jm-hoy-cuando'), frase: t('jm-hoy-frase'), tema: document.getElementById('hoy').dataset.tema,
+        dibujo: Math.round(caja('jm-hoy-ill').height), mascara: getComputedStyle(document.getElementById('jm-hoy-ill')).maskImage,
+        fraseCabe: document.getElementById('jm-hoy-frase').scrollWidth <= document.querySelector('.jm-hoy-cartel').clientWidth, que: t('jm-hoy-que'),
         lugar: t('jm-hoy-lugar'), luego: ve('jm-hoy-luego') ? t('jm-hoy-luego-txt') : '',
         maps: document.getElementById('jm-hoy-maps').getAttribute('href') || '',
         otraSede: ve('jm-hoy-luego-maps'),
@@ -450,10 +452,15 @@ console.log('\n── 14. el 30 de enero el sitio cambia solo ──');
   ok(tokio.hoy && tokio.que === 'Ceremonia religiosa', 'con el teléfono en otro huso, igual', tokio.que);
   ok(primero.otras === 'hoy,itinerario,detalles', 'sólo lo de ese día', primero.otras);
   ok(!primero.bloqueado && !primero.desborda, 'se puede bajar y nada se sale de la pantalla');
-  ok(manana.cuando === 'en 1 h 30 min' && manana.hora === '16:00', 'antes: cuánto falta', manana.cuando);
+  ok(manana.cuando === 'a las 16:00, en 1 h 30 min', 'antes: cuánto falta', manana.cuando);
   ok(/Templo/.test(manana.maps) && manana.lugar === 'Templo del Carmen', 'y Maps va al templo');
   ok(manana.botonAlto >= 60 && manana.botonFin <= 844, 'el botón es grande y se ve sin bajar',
      `${manana.botonAlto}px de alto, acaba en ${manana.botonFin}`);
+  const carteles = [manana, misa, hueco, civil, sinCivil, noche];
+  ok(carteles.every(c => c.dibujo >= 240 && /assets\/ill-/.test(c.mascara)), 'el dibujo es lo más grande del cartel',
+     carteles.map(c => c.dibujo).join(' ') + ' px');
+  ok(carteles.every(c => c.tema && c.frase && c.fraseCabe), 'cada momento con su frase y cabe en el papel',
+     carteles.map(c => c.frase).join(' | '));
   ok(/^ahorita/.test(misa.cuando) && misa.otraSede && misa.luego === 'Sigue: Recepción, 19:00',
      'en la misa: lo que sigue y cómo llegar al jardín', misa.luego);
   ok(hueco.que === 'Recepción' && /Magueyes/.test(hueco.maps), 'acabando la misa, Maps va al jardín', hueco.cuando);

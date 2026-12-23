@@ -19,6 +19,10 @@
 /* --- Fuentes de marca --- */
 @font-face { font-family: 'Lumiare';     src: url('../fonts/Lumiare.otf') format('opentype');                    font-display: swap; }
 @font-face { font-family: 'Blastine';    src: url('../fonts/Blastine%20Personal%20Use%20Only.ttf') format('truetype'); font-display: swap; }
+/* La Blastine de arriba trae sólo números y símbolos, para que pese poco. Ésta
+   trae también las letras y sólo se baja el día de la boda, que es cuando se
+   usa (los carteles de .jm-hoy). */
+@font-face { font-family: 'Blastine Letras'; src: url('../fonts/blastine-letras.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'NoirEtBlanc'; src: url('../fonts/noiretblanc.otf') format('opentype');                font-display: swap; }
 
 :root {
@@ -726,7 +730,7 @@ footer > div { white-space: normal !important; max-width: 100%; }
    esconde aquí y no desde JS para que no se alcance a ver ni un cuadro.
    Los !important son contra los `style` inline del template. */
 .jm-hoy #top, .jm-hoy #jm-nav, .jm-hoy #jm-music, .jm-hoy #jm-drift,
-.jm-hoy #jm-cal, .jm-hoy .jm-farolitos,
+.jm-hoy #itinerario > div:last-child, .jm-hoy .jm-farolitos,
 .jm-hoy main > section:not(#hoy):not(#itinerario):not(#detalles) { display: none !important; }
 
 .jm-hoy #itinerario, .jm-hoy #detalles {
@@ -735,52 +739,117 @@ footer > div { white-space: normal !important; max-width: 100%; }
 }
 .jm-hoy #itinerario > div { max-width: 820px; margin-left: auto; margin-right: auto; }
 
+/* --- Los carteles ---
+   Mismo armado que el letrero de las pashminas: el estampado se asoma por la
+   orilla y adentro va un papel liso con doble filo, que es donde se lee. En
+   compu el papel se queda angosto y el estampado llena los lados, como en
+   las fajillas. El dibujo se lleva todo el alto que sobre. */
 .jm-hoy-sec {
-  min-height: 88vh; min-height: 88svh;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: clamp(32px, 5vw, 64px) 24px clamp(36px, 5vw, 64px);
-  background: var(--vino-deep); color: #F6F4EE; text-align: center;
-  font-family: 'NoirEtBlanc', serif;
+  --papel: #55624A; --tinta: #F6F4EE; --filo: #E3C79B; --estampa: none;
+  --boton: var(--tinta); --boton-tinta: var(--papel);
+  display: flex; justify-content: center;
+  min-height: 100vh; min-height: 100svh; padding: clamp(24px, 4vw, 48px);
+  background-color: var(--papel); background-image: var(--estampa); background-position: center top;
+  color: var(--tinta);
+  text-align: center; font-family: 'NoirEtBlanc', serif;
 }
-.jm-hoy-tit {
-  margin: 0; font-family: 'Lumiare', sans-serif; font-weight: 400;
-  font-size: clamp(2.125rem, 5vw, 3.5rem); line-height: 1.1; letter-spacing: -.015em;
+.jm-hoy-cartel {
+  position: relative; display: flex; flex-direction: column; align-items: center;
+  width: 100%; max-width: 680px; padding: 24px clamp(16px, 4vw, 48px) 26px;
+  background: var(--papel); border: 1.5px solid var(--filo);
+}
+.jm-hoy-cartel::before {
+  content: ""; position: absolute; inset: 4px; border: 1px solid var(--filo); pointer-events: none;
 }
 .jm-hoy-ill {
-  display: flex; align-items: center; justify-content: center;
-  height: clamp(84px, 16vh, 160px); margin: clamp(14px, 2.6vh, 28px) 0;
+  flex: 1 1 0; width: 100%; min-height: 240px; background: var(--tinta);
+  -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat;
+  animation: jmBrinca .8s cubic-bezier(.3,1.5,.5,1) both, jmMece 5s ease-in-out .8s infinite;
+  transform-origin: 50% 90%;
 }
-.jm-hoy-ill img, .jm-hoy-ill svg { display: block; height: 100%; width: auto; max-width: 70vw; object-fit: contain; }
-.jm-hoy-cuando {
-  text-transform: uppercase; font-size: 1.0625rem; letter-spacing: .2em; color: var(--oliva-pale);
+@keyframes jmBrinca { 0% { opacity: 0; transform: translateY(24px) scale(.86) } 100% { opacity: 1; transform: none } }
+@keyframes jmMece   { 0%,100% { transform: rotate(0) } 25% { transform: rotate(-1.6deg) } 75% { transform: rotate(1.6deg) } }
+.jm-hoy-frase {
+  /* --letras lo pone hoy.js. Las frases largas van en dos renglones, como
+     en las fajillas; las cortas, en uno y del ancho del papel. */
+  max-width: 100%; margin: 10px 0 12px; font-family: 'Blastine Letras', 'Blastine', cursive; font-weight: 400;
+  font-size: min(9.5vw, calc(113vw / var(--letras, 15)), 3.75rem); line-height: 1.85; white-space: nowrap;
 }
-/* Blastine dibuja la tinta de casi dos veces y media el font-size: el
-   line-height le deja su lugar, si no se encima con los renglones de junto. */
-.jm-hoy-hora {
-  font-family: 'Blastine', cursive; font-size: clamp(2.25rem, 4.6vw, 3.25rem);
-  line-height: 2.9; color: #FFFFFF;
-}
+.jm-hoy-frase.is-larga { max-width: 11em; margin-bottom: 20px; font-size: min(9vw, 3.5rem); line-height: 1.5; white-space: normal; text-wrap: balance; }
+.jm-hoy-cuando { font-size: 1.1875rem; line-height: 1.4; }
 .jm-hoy-que {
-  margin: 0; font-weight: 400; text-transform: uppercase;
-  font-size: clamp(1.375rem, 3vw, 2rem); letter-spacing: .06em; line-height: 1.25;
+  margin: 2px 0 0; font-weight: 400; text-transform: uppercase;
+  font-size: clamp(1.375rem, 3vw, 1.75rem); letter-spacing: .06em; line-height: 1.25;
 }
-.jm-hoy-lugar { margin-top: 6px; font-size: 1.1875rem; line-height: 1.4; }
+.jm-hoy-lugar { margin-top: 2px; font-size: 1.1875rem; line-height: 1.4; }
 .jm-hoy-maps {
   display: flex; align-items: center; justify-content: center; gap: 12px;
-  width: 100%; max-width: 420px; min-height: 68px; margin-top: clamp(20px, 3vh, 32px);
-  padding: 14px 24px; border-radius: 999px;
-  background: #F6F4EE; color: var(--vino);
-  text-transform: uppercase; font-size: 1.25rem; letter-spacing: .14em; line-height: 1.2;
-  transition: background .25s;
+  width: 100%; max-width: 400px; min-height: 64px; margin-top: 16px;
+  padding: 12px 10px; border-radius: 999px;
+  background: var(--boton); color: var(--boton-tinta);
+  text-transform: uppercase; font-size: 1.25rem; letter-spacing: .1em; line-height: 1.2; white-space: nowrap;
+  transition: transform .25s ease;
 }
 .jm-hoy-maps svg { flex: 0 0 auto; }
-.jm-hoy-maps:hover, .jm-hoy-maps:focus-visible { background: var(--oliva-pale); }
-.jm-hoy-sec :focus-visible, .jm-hoy-previa :focus-visible { outline-color: var(--oliva-pale); }
-.jm-hoy-luego { margin-top: 20px; font-size: 1.125rem; line-height: 1.5; }
+.jm-hoy-maps:hover, .jm-hoy-maps:focus-visible { transform: scale(1.03); }
+.jm-hoy-sec :focus-visible { outline-color: var(--tinta); }
+.jm-hoy-luego { margin-top: 14px; font-size: 1.125rem; line-height: 1.5; }
 .jm-hoy-luego[hidden] { display: none; }
 .jm-hoy-luego a {
-  display: inline-block; padding: 10px 6px; color: var(--oliva-pale);
+  display: inline-block; padding: 8px 6px;
   text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px;
+}
+
+/* --- Los estampados: los de las fajillas aprobadas --- */
+.jm-hoy-sec[data-tema="ramitas"] { --estampa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='64' viewBox='0 0 76 64'%3E%3Cg fill='none' stroke='%23A9B18F' stroke-opacity='.75' stroke-width='1.3' stroke-linecap='round'%3E%3Cg transform='translate(8 28) rotate(-18)'%3E%3Cpath d='M0 0C12.6 -5 27.3 5 42 0'/%3E%3Cpath transform='translate(10.9 -1.3) rotate(-42)' d='M0 0C3.2 -4.6 8.1 -4.6 10.8 0C8.1 4.6 3.2 4.6 0 0Z'/%3E%3Cpath transform='translate(10.9 -1.3) rotate(42)' d='M0 0C3.2 -4.6 8.1 -4.6 10.8 0C8.1 4.6 3.2 4.6 0 0Z'/%3E%3Cpath transform='translate(22.6 0.4) rotate(-42)' d='M0 0C2.9 -4.6 7.3 -4.6 9.7 0C7.3 4.6 2.9 4.6 0 0Z'/%3E%3Cpath transform='translate(22.6 0.4) rotate(42)' d='M0 0C2.9 -4.6 7.3 -4.6 9.7 0C7.3 4.6 2.9 4.6 0 0Z'/%3E%3Cpath transform='translate(34.7 1.4) rotate(-42)' d='M0 0C2.5 -4.6 6.4 -4.6 8.5 0C6.4 4.6 2.5 4.6 0 0Z'/%3E%3Cpath transform='translate(34.7 1.4) rotate(42)' d='M0 0C2.5 -4.6 6.4 -4.6 8.5 0C6.4 4.6 2.5 4.6 0 0Z'/%3E%3Cpath transform='translate(42 0) rotate(0)' d='M0 0C2.5 -4.6 6.3 -4.6 8.4 0C6.3 4.6 2.5 4.6 0 0Z'/%3E%3C/g%3E%3Cg transform='translate(46 60) rotate(-18)'%3E%3Cpath d='M0 0C12.6 -5 27.3 5 42 0'/%3E%3Cpath transform='translate(10.9 -1.3) rotate(-42)' d='M0 0C3.2 -4.6 8.1 -4.6 10.8 0C8.1 4.6 3.2 4.6 0 0Z'/%3E%3Cpath transform='translate(10.9 -1.3) rotate(42)' d='M0 0C3.2 -4.6 8.1 -4.6 10.8 0C8.1 4.6 3.2 4.6 0 0Z'/%3E%3Cpath transform='translate(22.6 0.4) rotate(-42)' d='M0 0C2.9 -4.6 7.3 -4.6 9.7 0C7.3 4.6 2.9 4.6 0 0Z'/%3E%3Cpath transform='translate(22.6 0.4) rotate(42)' d='M0 0C2.9 -4.6 7.3 -4.6 9.7 0C7.3 4.6 2.9 4.6 0 0Z'/%3E%3Cpath transform='translate(34.7 1.4) rotate(-42)' d='M0 0C2.5 -4.6 6.4 -4.6 8.5 0C6.4 4.6 2.5 4.6 0 0Z'/%3E%3Cpath transform='translate(34.7 1.4) rotate(42)' d='M0 0C2.5 -4.6 6.4 -4.6 8.5 0C6.4 4.6 2.5 4.6 0 0Z'/%3E%3Cpath transform='translate(42 0) rotate(0)' d='M0 0C2.5 -4.6 6.3 -4.6 8.4 0C6.3 4.6 2.5 4.6 0 0Z'/%3E%3C/g%3E%3Cg transform='translate(-30 60) rotate(-18)'%3E%3Cpath d='M0 0C12.6 -5 27.3 5 42 0'/%3E%3Cpath transform='translate(10.9 -1.3) rotate(-42)' d='M0 0C3.2 -4.6 8.1 -4.6 10.8 0C8.1 4.6 3.2 4.6 0 0Z'/%3E%3Cpath transform='translate(10.9 -1.3) rotate(42)' d='M0 0C3.2 -4.6 8.1 -4.6 10.8 0C8.1 4.6 3.2 4.6 0 0Z'/%3E%3Cpath transform='translate(22.6 0.4) rotate(-42)' d='M0 0C2.9 -4.6 7.3 -4.6 9.7 0C7.3 4.6 2.9 4.6 0 0Z'/%3E%3Cpath transform='translate(22.6 0.4) rotate(42)' d='M0 0C2.9 -4.6 7.3 -4.6 9.7 0C7.3 4.6 2.9 4.6 0 0Z'/%3E%3Cpath transform='translate(34.7 1.4) rotate(-42)' d='M0 0C2.5 -4.6 6.4 -4.6 8.5 0C6.4 4.6 2.5 4.6 0 0Z'/%3E%3Cpath transform='translate(34.7 1.4) rotate(42)' d='M0 0C2.5 -4.6 6.4 -4.6 8.5 0C6.4 4.6 2.5 4.6 0 0Z'/%3E%3Cpath transform='translate(42 0) rotate(0)' d='M0 0C2.5 -4.6 6.3 -4.6 8.4 0C6.3 4.6 2.5 4.6 0 0Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+.jm-hoy-sec[data-tema="corazones"] { --papel: #D3B27A; --tinta: #4A1420; --filo: #8A6226; --estampa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'%3E%3Cg fill='none' stroke='%238A6226' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath transform='translate(13 13)' d='M0 9C-3 5 -9 1 -8.4 -4C-8 -8.4 -2 -8.6 0 -3.4C1.6 -8.8 8.2 -8.6 8.6 -4.2C9 1 3 5 0 9Z'/%3E%3Cpath transform='translate(39 39) scale(.7)' d='M0 9C-3 5 -9 1 -8.4 -4C-8 -8.4 -2 -8.6 0 -3.4C1.6 -8.8 8.2 -8.6 8.6 -4.2C9 1 3 5 0 9Z'/%3E%3C/g%3E%3C/svg%3E"); }
+.jm-hoy-sec[data-tema="huellas"] { --papel: #16336B; --filo: #8FA5D0; --estampa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='%235B78B0'%3E%3Cg transform='translate(14 14) rotate(-12)'%3E%3Cellipse cx='0' cy='4' rx='5' ry='4.2'/%3E%3Cellipse cx='-6.5' cy='-1.5' rx='2' ry='2.7'/%3E%3Cellipse cx='-2.4' cy='-5' rx='2' ry='2.8'/%3E%3Cellipse cx='2.4' cy='-5' rx='2' ry='2.8'/%3E%3Cellipse cx='6.5' cy='-1.5' rx='2' ry='2.7'/%3E%3C/g%3E%3Cg transform='translate(42 42) rotate(12)'%3E%3Cellipse cx='0' cy='4' rx='5' ry='4.2'/%3E%3Cellipse cx='-6.5' cy='-1.5' rx='2' ry='2.7'/%3E%3Cellipse cx='-2.4' cy='-5' rx='2' ry='2.8'/%3E%3Cellipse cx='2.4' cy='-5' rx='2' ry='2.8'/%3E%3Cellipse cx='6.5' cy='-1.5' rx='2' ry='2.7'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+.jm-hoy-sec[data-tema="estrellas"] { --papel: #631B29; --filo: #D3B27A; --estampa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'%3E%3Cg fill='%23D3B27A'%3E%3Cpath transform='translate(13 13)' d='M0 -7Q.8 -.8 7 0Q.8 .8 0 7Q-.8 .8 -7 0Q-.8 -.8 0 -7Z'/%3E%3Cpath transform='translate(39 39) scale(.6)' d='M0 -7Q.8 -.8 7 0Q.8 .8 0 7Q-.8 .8 -7 0Q-.8 -.8 0 -7Z'/%3E%3C/g%3E%3C/svg%3E"); }
+.jm-hoy-sec[data-tema="rayas-azules"] {
+  --papel: #F8F8F9; --tinta: #16336B; --filo: #16336B;
+  --estampa: repeating-linear-gradient(90deg, #4C689C 0 9px, #F8F8F9 9px 18px);
+}
+.jm-hoy-sec[data-tema="rayas-vino"] {
+  --papel: #EEEBE6; --tinta: #631B29; --filo: #A9772F;
+  --estampa: repeating-linear-gradient(90deg, #631B29 0 6px, #EEEBE6 6px 9px, #631B29 9px 11px, #EEEBE6 11px 14px);
+}
+.jm-hoy-sec[data-tema="cuadros"], .jm-hoy #detalles {
+  --papel: #F4F0E8; --tinta: #3F4B36; --filo: #55624A;
+  --estampa: repeating-linear-gradient(90deg, rgba(85,98,74,.5) 0 13px, transparent 13px 26px),
+             repeating-linear-gradient(0deg, rgba(85,98,74,.5) 0 13px, transparent 13px 26px);
+}
+
+/* El resto de la página, en el mismo tono: el estampado va en el borde de la
+   sección (`border-box`) y el papel tapa lo de adentro (`padding-box`), así
+   nunca queda un dibujito debajo de un texto. */
+.jm-hoy #itinerario, .jm-hoy #detalles {
+  border: solid transparent; border-width: 24px max(24px, calc((100vw - 1000px) / 2));
+  position: relative;
+  padding-left: clamp(18px, 4vw, 60px) !important; padding-right: clamp(18px, 4vw, 60px) !important;
+}
+.jm-hoy #itinerario {
+  --filo: #D3B27A;
+  background: linear-gradient(#631B29 0 0) padding-box, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'%3E%3Cg fill='%23D3B27A'%3E%3Cpath transform='translate(13 13)' d='M0 -7Q.8 -.8 7 0Q.8 .8 0 7Q-.8 .8 -7 0Q-.8 -.8 0 -7Z'/%3E%3Cpath transform='translate(39 39) scale(.6)' d='M0 -7Q.8 -.8 7 0Q.8 .8 0 7Q-.8 .8 -7 0Q-.8 -.8 0 -7Z'/%3E%3C/g%3E%3C/svg%3E") center top border-box, linear-gradient(#631B29 0 0) border-box !important;
+}
+.jm-hoy #detalles {
+  background: linear-gradient(var(--papel) 0 0) padding-box, var(--estampa) border-box, linear-gradient(var(--papel) 0 0) border-box;
+}
+.jm-hoy .jm-det-eyebrow { display: none; }
+.jm-hoy .jm-det-tit, .jm-hoy #itinerario > div:first-of-type {
+  font-family: 'Blastine Letras', 'Blastine', cursive !important; font-weight: 400;
+  font-size: clamp(2rem, 4.6vw, 3rem) !important; line-height: 1.6; letter-spacing: 0 !important;
+  text-transform: none !important; text-align: center; max-width: none;
+  color: var(--tinta) !important; margin-bottom: 24px !important;
+}
+.jm-hoy #itinerario > div:first-of-type { --tinta: #F6F4EE; }
+
+.jm-hoy #itinerario::after, .jm-hoy #detalles::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  border: 1.5px solid var(--filo); box-shadow: inset 0 0 0 3px var(--papel, #631B29), inset 0 0 0 4px var(--filo);
+}
+@media (max-width: 620px) {
+  .jm-hoy .jm-itin-row { grid-template-columns: auto min(3.5rem, 14vw) minmax(0, 1fr) !important; }
+  .jm-hoy .jm-itin-ill { height: min(3.5rem, 14vw) !important; }
 }
 
 /* El itinerario: lo que ya pasó se apaga, lo de ahorita se marca. La
@@ -799,7 +868,9 @@ footer > div { white-space: normal !important; max-width: 100%; }
   text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px;
 }
 
-/* La barra para brincar de hora: sólo con ?hoy= en el link. */
+/* La barra para brincar de hora: sólo con ?hoy= en el link. El cartel le
+   descuenta su alto, para que se vea del tamaño que tendrá ese día. */
+.jm-hoy-previa ~ main .jm-hoy-sec { min-height: calc(100svh - 56px); }
 .jm-hoy-previa {
   position: sticky; top: 0; z-index: 80;
   display: flex; align-items: center; gap: 4px; overflow-x: auto;
